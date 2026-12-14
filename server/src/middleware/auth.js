@@ -6,4 +6,18 @@
  * BUILD PHASE / TODO ORDER: Phase 2 Auth
  */
 
-export default function middleware(req, res, next) { next(); } // TODO implement per header
+import jwt from 'jsonwebtoken';
+import { env } from '../config/env.js';
+
+export default function auth(req, res, next) {
+  const header = req.headers.authorization || '';
+  const token = header.startsWith('Bearer ') ? header.slice(7) : null;
+  if (!token) return res.status(401).json({ success: false, error: { code: 'UNAUTHORIZED', message: 'Login required' } });
+  try {
+    const payload = jwt.verify(token, env.jwtSecret);
+    req.user = { id: payload.sub, role: payload.role };
+    next();
+  } catch {
+    return res.status(401).json({ success: false, error: { code: 'UNAUTHORIZED', message: 'Session expired. Login again.' } });
+  }
+}

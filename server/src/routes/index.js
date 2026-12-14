@@ -7,6 +7,8 @@
  */
 
 import { Router } from 'express';
+import authRoutes from '../modules/auth/auth.routes.js';
+
 const router = Router();
-// TODO: mount module routers as each phase is built.
+router.use('/auth', authRoutes);
 export default router;

@@ -7,4 +7,20 @@
  */
 
 // TODO: controller functions calling service; keep thin.
-export {};
+import asyncHandler from '../../utils/asyncHandler.js';
+import * as service from './auth.service.js';
+
+export const register = asyncHandler(async (req, res) => {
+  const result = await service.register(req.body);
+  res.status(201).json({ success: true, data: result });
+});
+
+export const login = asyncHandler(async (req, res) => {
+  const result = await service.login(req.body);
+  res.json({ success: true, data: result });
+});
+
+export const me = asyncHandler(async (req, res) => {
+  const user = await service.getMe(req.user.id);
+  res.json({ success: true, data: { user } });
+});
