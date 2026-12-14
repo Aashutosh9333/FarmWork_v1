@@ -1,0 +1,182 @@
+/* If using Tailwind CSS v4, uncomment the line below: */
+/* @reference "tailwindcss"; */
+
+/* === Responsive Full-Screen Background === */
+.login-page {
+  @apply relative min-h-dvh w-full flex items-center justify-center px-4 py-8 sm:px-6 lg:px-12 overflow-x-hidden;
+  background-image: url('/assets/images/login-bg.webp');
+  background-size: cover;
+  background-repeat: no-repeat;
+  /* Mobile: centers the field/sky so the form sits cleanly */
+  background-position: center bottom;
+}
+
+/* Soft top readability gradient on small screens */
+.login-page::before {
+  content: '';
+  @apply absolute inset-0 pointer-events-none bg-gradient-to-b from-white/55 via-white/20 to-transparent lg:from-transparent lg:via-transparent;
+}
+
+@media (min-width: 1024px) {
+  .login-page {
+    /* Desktop: anchors the farmer & tractor in the bottom-left */
+    background-position: left bottom;
+  }
+}
+
+/* Optional: swap to a dedicated vertical image on phones */
+/*
+@media (max-width: 767px) {
+  .login-page {
+    background-image: url('/images/login-bg-mobile.webp');
+  }
+}
+*/
+
+/* === Two-Column Responsive Layout === */
+.login-container {
+  @apply relative z-10 w-full max-w-6xl grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center;
+}
+
+/* === Left Hero Section === */
+.hero-section {
+  @apply lg:col-span-6 lg:self-start lg:pt-8 text-center lg:text-left;
+}
+
+.hero-title {
+  @apply text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#075E28] tracking-tight;
+}
+
+.hero-subtitle {
+  @apply mt-2 text-base sm:text-lg lg:text-2xl text-[#1F2937] font-normal max-w-md mx-auto lg:mx-0 leading-snug;
+}
+
+.feature-list {
+  @apply mt-6 flex items-center justify-center lg:justify-start gap-4 sm:gap-6;
+}
+
+.feature-item {
+  @apply flex flex-col items-center text-center;
+}
+
+.feature-icon {
+  @apply w-12 h-12 rounded-full bg-[#D8F3DC]/90 text-[#0B6E2E] flex items-center justify-center shadow-sm mb-2 p-2.5;
+}
+
+.feature-label {
+  @apply text-xs sm:text-sm font-semibold text-[#1F2937] leading-tight;
+}
+
+.feature-divider {
+  @apply h-14 w-px bg-[#9CA3AF]/60;
+}
+
+/* === Right Auth Section === */
+.auth-section {
+  @apply lg:col-span-6 flex flex-col items-center lg:items-end;
+}
+
+.brand-header {
+  @apply text-center mb-5 w-full max-w-md;
+}
+
+.brand-logo {
+  @apply h-20 mx-auto object-contain;
+}
+
+.brand-name {
+  @apply text-4xl sm:text-5xl font-extrabold text-[#075E28] tracking-tight;
+}
+
+.brand-name span {
+  @apply text-[#38A124];
+}
+
+.brand-tm {
+  @apply text-base font-semibold text-[#1F2937] ml-0.5;
+}
+
+.brand-tagline {
+  @apply mt-1 flex items-center justify-center gap-2 text-xs sm:text-sm font-semibold text-[#1F2937];
+}
+
+.tagline-line {
+  @apply h-px w-8 bg-[#075E28]/60;
+}
+
+/* === Glassmorphic Login Card === */
+.login-card {
+  @apply w-full max-w-md bg-white/92 backdrop-blur-md rounded-3xl shadow-2xl border border-white/70 p-6 sm:p-8;
+}
+
+.login-form {
+  @apply space-y-5;
+}
+
+.error-banner {
+  @apply bg-red-50 text-red-700 border border-red-200 rounded-xl px-3.5 py-2.5 text-sm font-medium;
+}
+
+.field-group {
+  @apply space-y-1.5;
+}
+
+.field-label {
+  @apply flex items-center gap-2 text-sm sm:text-base font-bold text-[#1C2921];
+}
+
+.label-icon {
+  @apply w-5 h-5 text-[#075E28];
+}
+
+.input-wrapper {
+  @apply relative flex items-center;
+}
+
+.input-left-icon {
+  @apply absolute left-3.5 w-5 h-5 text-[#4B5563] pointer-events-none;
+}
+
+.form-input {
+  @apply w-full bg-white/90 border border-[#CBD5E1] rounded-xl pl-11 pr-4 py-3 text-sm sm:text-base text-[#1C2921] placeholder:text-[#64748B] focus:outline-none focus:ring-2 focus:ring-[#0E8A38] focus:border-transparent transition;
+}
+
+.form-input-password {
+  @apply pr-12;
+}
+
+.password-toggle {
+  @apply absolute right-3.5 text-[#374151] hover:text-[#075E28] transition cursor-pointer;
+}
+
+.eye-icon {
+  @apply w-5 h-5;
+}
+
+.login-btn {
+  @apply w-full bg-[#0E8A38] hover:bg-[#075E28] active:scale-[0.99] disabled:opacity-60 text-white text-base sm:text-lg font-bold rounded-xl py-3 shadow-md transition cursor-pointer;
+}
+
+.register-row {
+  @apply flex items-center gap-2 pt-1;
+}
+
+.register-line {
+  @apply flex-1 h-px bg-[#E2E8F0];
+}
+
+.register-text {
+  @apply text-xs sm:text-sm text-[#334155] whitespace-nowrap;
+}
+
+.register-link {
+  @apply text-[#0E8A38] hover:text-[#075E28] font-bold hover:underline;
+}
+
+.help-text {
+  @apply flex items-center justify-center gap-2 text-xs sm:text-sm text-[#334155];
+}
+
+.help-badge {
+  @apply inline-flex items-center justify-center w-5 h-5 rounded-full bg-[#0E8A38] text-white text-xs font-bold shrink-0;
+}
