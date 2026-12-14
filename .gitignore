@@ -1,0 +1,13 @@
+# WHY THIS FILE EXISTS: Prevents secrets, dependencies and build output from entering git.
+# WHAT CODE / LOGIC WE WILL WRITE INSIDE IT: Ignore node_modules, .env, dist/build, logs, OS files.
+# WHAT DOES NOT GO HERE: Source code patterns that should be committed.
+# CONNECTED TO: Whole repo
+# BUILD PHASE / TODO ORDER: Phase 0
+
+node_modules/
+.env
+client/dist/
+server/dist/
+*.log
+.DS_Store
+coverage/

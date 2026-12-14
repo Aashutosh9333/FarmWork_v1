@@ -1,0 +1,6 @@
+# WHY THIS FILE EXISTS: Preserves empty public images folder in git/ZIP.
+# WHAT CODE / LOGIC WE WILL WRITE INSIDE IT: Later: logo and static public images served as-is by Vite.
+# WHAT DOES NOT GO HERE: Imported component images (src/assets), user uploads (media storage).
+# CONNECTED TO: client/index.html, components/layout
+# BUILD PHASE / TODO ORDER: Phase 1 - add logo
+

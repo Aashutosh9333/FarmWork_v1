@@ -1,0 +1,6 @@
+# WHY THIS FILE EXISTS: Preserves assets folder for images/icons imported by components.
+# WHAT CODE / LOGIC WE WILL WRITE INSIDE IT: Later: illustrations/icons imported in JSX so Vite bundles/hashes them.
+# WHAT DOES NOT GO HERE: Public static files, user-uploaded photos.
+# CONNECTED TO: Components/pages importing assets
+# BUILD PHASE / TODO ORDER: Phase 1-2
+

@@ -1,0 +1,13 @@
+/*
+ * WHY THIS FILE EXISTS: Global CSS entry; Tailwind directives and small base styles only.
+ * WHAT CODE / LOGIC WE WILL WRITE INSIDE IT: @tailwind base/components/utilities, body font/background, scrollbar/focus defaults.
+ * WHAT DOES NOT GO HERE: Per-component styling (Tailwind classes in JSX), business logic.
+ * CONNECTED TO: main.jsx, tailwind.config.js, all components
+ * BUILD PHASE / TODO ORDER: Phase 1 starter
+ */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body { font-family: Inter, system-ui, sans-serif; }
