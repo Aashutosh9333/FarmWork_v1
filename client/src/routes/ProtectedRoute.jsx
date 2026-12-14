@@ -6,11 +6,22 @@
  * BUILD PHASE / TODO ORDER: Phase 2 Auth
  */
 
-import { Navigate, Outlet } from 'react-router-dom';
+import { Navigate, Outlet, useLocation } from 'react-router-dom';
 import useAuth from '../hooks/useAuth.js';
-export default function ProtectedRoute({{ allowedRoles = [] }}) {{
+import { ROLE_HOME } from '../utils/constants.js';
+
+export default function ProtectedRoute({ allowedRoles = [] }) {
   const auth = useAuth();
-  if (!auth?.user) return <Navigate to="/login" replace />;
-  if (allowedRoles.length && !allowedRoles.includes(auth.user.role)) return <Navigate to="/" replace />;
+  const location = useLocation();
+
+  if (auth?.loading) {
+    return <div className="min-h-screen flex items-center justify-center">Loading FarmWork...</div>;
+  }
+  if (!auth?.user) {
+    return <Navigate to="/login" replace state={{ from: location.pathname }} />;
+  }
+  if (allowedRoles.length > 0 && !allowedRoles.includes(auth.user.role)) {
+    return <Navigate to={ROLE_HOME[auth.user.role] || '/login'} replace />;
+  }
   return <Outlet />;
-}}
+}

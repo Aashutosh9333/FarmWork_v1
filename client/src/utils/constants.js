@@ -7,4 +7,17 @@
  */
 
 // TODO: implement helpers listed in header; keep pure functions, no API/UI here.
-export {};
+export const ROLES = {
+  FARMER: 'FARMER',
+  TRACTOR_OWNER: 'TRACTOR_OWNER',
+  KENDRA_OWNER: 'KENDRA_OWNER',
+  ADMIN: 'ADMIN',
+};
+export const BUSINESS_ROLES = [ROLES.FARMER, ROLES.TRACTOR_OWNER, ROLES.KENDRA_OWNER];
+export const ALL_ROLES = [...BUSINESS_ROLES, ROLES.ADMIN];
+export const ROLE_HOME = {
+  [ROLES.FARMER]: '/farmer',
+  [ROLES.TRACTOR_OWNER]: '/owner',
+  [ROLES.KENDRA_OWNER]: '/kendra',
+  [ROLES.ADMIN]: '/admin',
+};

@@ -7,5 +7,9 @@
  */
 
 import api from './api.js';
-// TODO: implement endpoint functions listed in header.
-export default {};
+
+export default {
+  register: (payload) => api.post('/auth/register', payload),
+  login: (mobile, password) => api.post('/auth/login', { mobile, password }),
+  me: () => api.get('/auth/me'),
+};
