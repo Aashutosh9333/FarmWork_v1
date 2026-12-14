@@ -8,7 +8,9 @@
 
 import { Router } from 'express';
 import authRoutes from '../modules/auth/auth.routes.js';
+import equipmentRoutes from '../modules/equipment/equipment.routes.js';
 
 const router = Router();
 router.use('/auth', authRoutes);
+router.use('/equipment', equipmentRoutes);
 export default router;

@@ -7,6 +7,14 @@
  */
 
 import { Router } from 'express';
+import auth from '../../middleware/auth.js';
+import requireRole from '../../middleware/requireRole.js';
+import { create, mine, browse, update } from './equipment.controller.js';
+
 const router = Router();
-// TODO: add routes per LLD API catalogue with auth + requireRole + validate.
+router.use(auth);
+router.post('/', requireRole('TRACTOR_OWNER'), create);
+router.get('/mine', requireRole('TRACTOR_OWNER'), mine);
+router.get('/', browse);
+router.patch('/:id', requireRole('TRACTOR_OWNER'), update);
 export default router;

@@ -7,4 +7,24 @@
  */
 
 // TODO: controller functions calling service; keep thin.
-export {};
+import asyncHandler from '../../utils/asyncHandler.js';
+import * as service from './equipment.service.js';
+
+export const create = asyncHandler(async (req, res) => {
+  const equipment = await service.createEquipment(req.user.id, req.body);
+  res.status(201).json({ success: true, data: { equipment } });
+});
+export const mine = asyncHandler(async (req, res) => {
+  const equipment = await service.listMine(req.user.id);
+  res.json({ success: true, data: { equipment } });
+});
+export const browse = asyncHandler(async (req, res) => {
+  const equipment = await service.browse({
+    search: req.query.search, workType: req.query.workType, district: req.query.district,
+  });
+  res.json({ success: true, data: { equipment } });
+});
+export const update = asyncHandler(async (req, res) => {
+  const equipment = await service.updateMine(req.user.id, req.params.id, req.body);
+  res.json({ success: true, data: { equipment } });
+});
