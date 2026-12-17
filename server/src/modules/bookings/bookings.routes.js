@@ -7,6 +7,14 @@
  */
 
 import { Router } from 'express';
+import auth from '../../middleware/auth.js';
+import requireRole from '../../middleware/requireRole.js';
+import { create, mine, ownerList, changeStatus } from './bookings.controller.js';
+
 const router = Router();
-// TODO: add routes per LLD API catalogue with auth + requireRole + validate.
+router.use(auth);
+router.post('/', requireRole('FARMER'), create);
+router.get('/mine', requireRole('FARMER'), mine);
+router.get('/owner', requireRole('TRACTOR_OWNER'), ownerList);
+router.patch('/:id/status', requireRole('FARMER', 'TRACTOR_OWNER'), changeStatus);
 export default router;
