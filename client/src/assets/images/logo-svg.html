@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FarmWork — Brand Asset & Vector SVG Logo Studio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            brand: {
+              dark: '#073B18',
+              forest: '#0E5B24',
+              mid: '#2E8B1E',
+              lime: '#6CC408',
+              gold: '#F59E0B',
+              amber: '#FFB703',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Custom subtle checkerboard for transparent canvas preview */
+    .bg-checkerboard-light {
+      background-color: #ffffff;
+      background-image: linear-gradient(45deg, #f1f5f9 25%, transparent 25%),
+                        linear-gradient(-45deg, #f1f5f9 25%, transparent 25%),
+                        linear-gradient(45deg, transparent 75%, #f1f5f9 75%),
+                        linear-gradient(-45deg, transparent 75%, #f1f5f9 75%);
+      background-size: 20px 20px;
+      background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+    }
+    .bg-checkerboard-dark {
+      background-color: #090d0b;
+      background-image: linear-gradient(45deg, #111915 25%, transparent 25%),
+                        linear-gradient(-45deg, #111915 25%, transparent 25%),
+                        linear-gradient(45deg, transparent 75%, #111915 75%),
+                        linear-gradient(-45deg, transparent 75%, #111915 75%);
+      background-size: 20px 20px;
+      background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+    }
+    /* Custom scrollbar for SVG code inspector */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(100, 116, 139, 0.35);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans antialiased selection:bg-emerald-500 selection:text-white">
+
+  <!-- Toast Notification Banner (No alert() used) -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <!-- Mini App Icon Badge -->
+        <div id="header-mini-logo" class="w-10 h-10 rounded-xl shadow-sm overflow-hidden flex-shrink-0"></div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900">FarmWork Brand Studio</h1>
+            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-800 border border-emerald-200">
+              Primary Horizontal Master
+            </span>
+          </div>
+          <p class="text-xs text-slate-500 hidden sm:block">Exact SunLeaf Vector Identity &bull; Web, App Navbar, GST Invoice, Social &amp; TM-A Legal</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button onclick="copySvgCode()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-200 transition active:scale-95">
+          <svg class="w-4 h-4 text-slate-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+          <span>Copy SVG</span>
+        </button>
+        <button onclick="downloadSvgFile()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-white bg-emerald-700 hover:bg-emerald-800 shadow-sm shadow-emerald-900/20 transition active:scale-95">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+          <span>Download .SVG</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-8">
+
+    <!-- Section 1: Interactive Master Logo Studio & Export Controls -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- Left / Top: Interactive Variant Switcher & Stage (7 cols) -->
+      <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+        <!-- Variant Selector Pills -->
+        <div class="p-3 sm:p-4 border-b border-slate-100 bg-slate-50/70">
+          <div class="flex items-center justify-between mb-2.5">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">1. Select Official Brand Variant</span>
+            <span id="variant-badge" class="text-xs font-medium text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">Light Primary Horizontal</span>
+          </div>
+          <div id="variant-tabs" class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Stage Canvas Area -->
+        <div id="logo-stage" class="relative min-h-[320px] sm:min-h-[390px] flex items-center justify-center p-6 sm:p-10 transition-colors duration-300 bg-checkerboard-light overflow-hidden">
+          <!-- Safe-zone / Grid Overlay Toggle -->
+          <div id="safezone-guides" class="hidden absolute inset-5 border-2 border-dashed border-emerald-500/45 rounded-xl pointer-events-none flex items-start justify-between p-2.5">
+            <span class="text-[10px] font-mono uppercase bg-emerald-500/15 text-emerald-700 px-2 py-0.5 rounded">Clear Space: 1x Cap-Height</span>
+            <span id="guide-vb-label" class="text-[10px] font-mono uppercase bg-emerald-500/15 text-emerald-700 px-2 py-0.5 rounded">Horizontal ViewBox 1280×385</span>
+          </div>
+
+          <!-- Rendered Master SVG Container -->
+          <div id="master-svg-wrapper" class="w-full flex items-center justify-center transition-all duration-150" style="max-width: 540px;">
+            <!-- SVG injected dynamically -->
+          </div>
+        </div>
+
+        <!-- Responsive Width Slider Bar -->
+        <div class="px-4 py-3 bg-slate-50/90 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-center gap-3 flex-1">
+            <label for="responsive-slider" class="text-xs font-bold text-slate-700 whitespace-nowrap flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5 text-emerald-700" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/></svg>
+              <span>Responsive Scale Test:</span>
+            </label>
+            <input type="range" id="responsive-slider" min="120" max="620" value="540" oninput="updateResponsiveWidth(this.value)" class="w-full accent-emerald-700 cursor-pointer h-1.5 bg-slate-200 rounded-lg" />
+          </div>
+          <div class="flex items-center gap-2 self-end sm:self-auto">
+            <span id="responsive-width-readout" class="text-xs font-mono font-bold text-emerald-800 bg-emerald-100/80 px-2 py-0.5 rounded-md border border-emerald-200">540px (Desktop)</span>
+            <button onclick="resetResponsiveWidth()" class="text-[11px] font-semibold text-slate-500 hover:text-slate-800 underline">Reset</button>
+          </div>
+        </div>
+
+        <!-- Stage Bottom Utility Bar -->
+        <div class="px-4 py-3 bg-white border-t border-slate-100 flex flex-wrap items-center justify-between gap-3 text-xs">
+          <div class="flex items-center gap-4">
+            <label class="inline-flex items-center gap-2 cursor-pointer select-none text-slate-600 font-medium">
+              <input type="checkbox" id="toggle-guides" onchange="toggleGuides()" class="rounded text-emerald-600 focus:ring-emerald-500 border-slate-300" />
+              <span>Safe-Zone &amp; Alignment Grid</span>
+            </label>
+            <label class="inline-flex items-center gap-2 cursor-pointer select-none text-slate-600 font-medium">
+              <input type="checkbox" id="toggle-tagline" checked onchange="renderAll()" class="rounded text-emerald-600 focus:ring-emerald-500 border-slate-300" />
+              <span>Show Tagline</span>
+            </label>
+          </div>
+          <div class="text-slate-400 font-mono text-[11px]" id="stage-dimensions">
+            Aspect Ratio: 3.32 : 1 &bull; Horizontal Lockup
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Export Engine, Color Specs & Developer SVG/React Snippet (5 cols) -->
+      <div class="lg:col-span-5 space-y-6">
+
+        <!-- Export Controls Card -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-5">
+          <div>
+            <h2 class="text-sm font-bold uppercase tracking-wider text-slate-500">2. Production Export Suite</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Generate crisp raster PNGs or clean vector SVGs tailored for invoices, mobile navbars, social posts, or TM-A legal filings.</p>
+          </div>
+
+          <!-- Resolution & Background Options -->
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1.5">PNG Export Width</label>
+              <select id="export-size" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                <option value="512">512 px (Web / App Header)</option>
+                <option value="1024" selected>1024 px (Social / HD)</option>
+                <option value="2048">2048 px (Invoice Print / TM-A)</option>
+                <option value="4096">4096 px (4K Banner / Billboard)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1.5">PNG Backdrop</label>
+              <select id="export-bg" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                <option value="transparent" selected>Transparent Alpha</option>
+                <option value="white">Solid White (#FFFFFF)</option>
+                <option value="dark">Deep Forest (#07170D)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Primary Download Actions -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <button onclick="downloadPngFile()" class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-bold text-white bg-gradient-to-r from-emerald-700 to-green-600 hover:from-emerald-800 hover:to-green-700 shadow-sm transition active:scale-95">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+              <span>Download PNG</span>
+            </button>
+            <button onclick="downloadSvgFile()" class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-bold text-emerald-900 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 transition active:scale-95">
+              <svg class="w-4 h-4 text-emerald-700" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+              <span>Download Vector SVG</span>
+            </button>
+          </div>
+
+          <!-- Quick Preset Downloads -->
+          <div class="pt-3 border-t border-slate-100">
+            <span class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">One-Click Purpose Presets</span>
+            <div class="grid grid-cols-2 gap-2">
+              <button onclick="quickExportPreset('app-icon', 1024, 'transparent')" class="text-left px-3 py-2 rounded-xl border border-slate-200 hover:border-emerald-400 hover:bg-emerald-50/50 transition group">
+                <div class="text-xs font-bold text-slate-800 group-hover:text-emerald-800">App Launcher Icon</div>
+                <div class="text-[11px] text-slate-500">1024×1024 Squircle PNG</div>
+              </button>
+              <button onclick="quickExportPreset('mono-black', 2048, 'white')" class="text-left px-3 py-2 rounded-xl border border-slate-200 hover:border-emerald-400 hover:bg-emerald-50/50 transition group">
+                <div class="text-xs font-bold text-slate-800 group-hover:text-emerald-800">Legal TM-A &amp; Print</div>
+                <div class="text-[11px] text-slate-500">2048px Pure Black Specimen</div>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Developer SVG / React JSX Code Card -->
+        <div class="bg-slate-900 rounded-2xl border border-slate-800 shadow-sm overflow-hidden">
+          <div class="px-4 py-2.5 bg-slate-950/70 border-b border-slate-800 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5">
+              <button id="tab-code-svg" onclick="setCodeFormat('svg')" class="px-2.5 py-1 rounded-lg text-xs font-mono font-bold bg-emerald-600 text-white transition">SVG</button>
+              <button id="tab-code-jsx" onclick="setCodeFormat('jsx')" class="px-2.5 py-1 rounded-lg text-xs font-mono font-semibold text-slate-400 hover:text-white transition">React JSX</button>
+            </div>
+            <button onclick="copyActiveCode()" class="text-xs font-semibold text-emerald-400 hover:text-emerald-300 flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-500/10 hover:bg-emerald-500/20 transition">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+              <span id="copy-code-btn-label">Copy SVG</span>
+            </button>
+          </div>
+          <pre id="svg-code-box" class="p-4 text-[11px] font-mono text-emerald-300/90 overflow-x-auto max-h-[165px] leading-relaxed select-all"></pre>
+        </div>
+
+        <!-- Brand Color Tokens -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4">
+          <span class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">Official SunLeaf Palette (Click Hex to Copy)</span>
+          <div class="grid grid-cols-4 gap-2">
+            <button onclick="copyText('#0A471C')" class="group text-left">
+              <div class="h-10 rounded-xl bg-[#0A471C] shadow-inner mb-1.5 group-hover:scale-105 transition"></div>
+              <div class="text-[11px] font-bold text-slate-800">Farm Forest</div>
+              <div class="text-[10px] font-mono text-slate-500">#0A471C</div>
+            </button>
+            <button onclick="copyText('#43A815')" class="group text-left">
+              <div class="h-10 rounded-xl bg-[#43A815] shadow-inner mb-1.5 group-hover:scale-105 transition"></div>
+              <div class="text-[11px] font-bold text-slate-800">Work Leaf</div>
+              <div class="text-[10px] font-mono text-slate-500">#43A815</div>
+            </button>
+            <button onclick="copyText('#7AE50C')" class="group text-left">
+              <div class="h-10 rounded-xl bg-[#7AE50C] shadow-inner mb-1.5 group-hover:scale-105 transition"></div>
+              <div class="text-[11px] font-bold text-slate-800">Sprout Lime</div>
+              <div class="text-[10px] font-mono text-slate-500">#7AE50C</div>
+            </button>
+            <button onclick="copyText('#F59E0B')" class="group text-left">
+              <div class="h-10 rounded-xl bg-[#F59E0B] shadow-inner mb-1.5 group-hover:scale-105 transition"></div>
+              <div class="text-[11px] font-bold text-slate-800">Sunrise Gold</div>
+              <div class="text-[10px] font-mono text-slate-500">#F59E0B</div>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Real-World Live Application Mockups -->
+    <section class="space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">3. Real-World Deployment Contexts</span>
+          <h2 class="text-xl font-extrabold text-slate-900">Live Multi-Surface Brand Mockups</h2>
+        </div>
+        <p class="text-xs text-slate-500">Previewing exact horizontal lockup &amp; emblem scaling across app navbars, GST invoices, thermal receipts, social &amp; TM-A legal filings.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+        <!-- Mockup 1: App Top Navigation Bar & Mobile Drawer Header -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+          <div class="px-4 py-2.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+            <span class="text-xs font-bold text-slate-700">A. App Top Navigation Bar &amp; Mobile Drawer Header</span>
+            <span class="text-[11px] font-medium text-slate-500">Responsive Web &amp; Mobile UI</span>
+          </div>
+          <div class="p-5 sm:p-6 flex-1 bg-gradient-to-br from-slate-900 via-[#081C0E] to-slate-950 flex flex-col justify-between gap-4">
+            <!-- Desktop App Top Navbar -->
+            <div class="rounded-2xl bg-white p-3.5 shadow-lg flex items-center justify-between gap-3">
+              <div id="mockup-navbar-logo" class="w-44 sm:w-52 flex-shrink-0"></div>
+              <div class="flex items-center gap-2">
+                <span class="hidden sm:inline-flex px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 text-[10px] font-bold">Season: Kharif 2026</span>
+                <div class="w-8 h-8 rounded-xl bg-emerald-800 text-white text-xs font-bold flex items-center justify-center shadow-sm">FW</div>
+              </div>
+            </div>
+
+            <!-- Mobile Drawer Header + App Launcher Squircle -->
+            <div class="grid grid-cols-12 gap-3.5 items-center">
+              <div class="col-span-4 flex flex-col items-center justify-center bg-white/5 border border-white/10 rounded-2xl p-3">
+                <div id="mockup-app-squircle" class="w-20 h-20 sm:w-24 sm:h-24 drop-shadow-2xl"></div>
+                <span class="text-[11px] font-semibold text-white mt-2">App Icon</span>
+                <span class="text-[9px] text-emerald-300/70">iOS / Android</span>
+              </div>
+              <div class="col-span-8 rounded-2xl bg-[#072410] border border-emerald-700/40 p-4 space-y-2.5 shadow-inner">
+                <div class="flex items-center justify-between">
+                  <span class="text-[10px] font-bold uppercase tracking-wider text-amber-400">Mobile Drawer Header (Dark)</span>
+                  <span class="w-2 h-2 rounded-full bg-lime-400"></span>
+                </div>
+                <div id="mockup-dark-logo" class="w-full max-w-[230px]"></div>
+                <p class="text-[10px] text-emerald-100/75">Crisp legibility down to 160px width inside slide-out mobile navigation drawers.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mockup 2: GST Tax Invoice & Thermal Receipt Print Preview -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+          <div class="px-4 py-2.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+            <span class="text-xs font-bold text-slate-700">B. GST Tax Invoice &amp; Thermal Receipt Print Preview</span>
+            <span class="text-[11px] font-medium text-slate-500">A4 Color PDF &amp; 80mm Thermal</span>
+          </div>
+          <div class="p-5 sm:p-6 flex-1 bg-slate-50/50 grid grid-cols-12 gap-3.5 items-stretch">
+            <!-- A4 GST Invoice Card (8 cols) -->
+            <div class="col-span-12 sm:col-span-8 border border-slate-200 rounded-xl p-4 shadow-sm bg-white flex flex-col justify-between space-y-3">
+              <div class="flex items-start justify-between gap-2 border-b border-slate-100 pb-3">
+                <div id="mockup-invoice-logo" class="w-36 sm:w-40"></div>
+                <div class="text-right">
+                  <div class="text-[10px] font-black uppercase tracking-widest text-emerald-800">GST Tax Invoice</div>
+                  <div class="text-xs font-bold text-slate-900 mt-0.5">#FW-2026-1094</div>
+                  <div class="text-[10px] text-slate-500">GSTIN: 27AABCF9182K1Z5</div>
+                </div>
+              </div>
+              <div class="text-[10px] space-y-1 text-slate-600">
+                <div class="flex justify-between font-semibold text-slate-800">
+                  <span>FarmWork ERP &amp; Crop Telemetry</span>
+                  <span>₹18,000.00</span>
+                </div>
+                <div class="flex justify-between">
+                  <span>CGST (9%) + SGST (9%)</span>
+                  <span>₹3,240.00</span>
+                </div>
+              </div>
+              <div class="border-t border-slate-200 pt-2 flex justify-between font-extrabold text-emerald-900 text-xs">
+                <span>Grand Total</span>
+                <span>₹21,240.00</span>
+              </div>
+            </div>
+
+            <!-- 80mm Thermal Receipt Strip (4 cols) -->
+            <div class="col-span-12 sm:col-span-4 border border-dashed border-slate-400 rounded-xl p-3 bg-white font-mono flex flex-col items-center justify-between text-center shadow-sm">
+              <div class="w-full border-b border-dashed border-slate-300 pb-2 flex flex-col items-center">
+                <div id="mockup-thermal-logo" class="w-28"></div>
+                <span class="text-[8px] text-slate-600 mt-1">80MM THERMAL POS</span>
+              </div>
+              <div class="w-full py-2 text-[9px] text-slate-800 space-y-1">
+                <div class="flex justify-between"><span>UREA 45KG x4</span><span>1,066</span></div>
+                <div class="flex justify-between"><span>DRIP KIT</span><span>2,450</span></div>
+                <div class="border-t border-dashed border-slate-300 pt-1 flex justify-between font-bold">
+                  <span>PAID CASH</span><span>₹3,516</span>
+                </div>
+              </div>
+              <div class="text-[8px] text-slate-500">100% Pure Black Ink Safe</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mockup 3: Social Media Post & Banner Card -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+          <div class="px-4 py-2.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+            <span class="text-xs font-bold text-slate-700">C. Social Media Post &amp; Campaign Banner Card</span>
+            <span class="text-[11px] font-medium text-slate-500">Instagram / LinkedIn Promo</span>
+          </div>
+          <div class="p-5 sm:p-6 flex-1 bg-slate-100/70 flex items-center justify-center">
+            <div class="w-full rounded-2xl overflow-hidden shadow-md border border-slate-200 bg-gradient-to-br from-[#062E13] via-[#0B461D] to-[#051F0D] text-white p-5 relative space-y-4">
+              <!-- Top White Brand Header Strip inside Social Card -->
+              <div class="bg-white rounded-xl px-4 py-2.5 shadow-md flex items-center justify-between gap-3">
+                <div id="mockup-social-logo" class="w-44 sm:w-52"></div>
+                <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-900 text-[10px] font-extrabold tracking-wide">OFFICIAL APP</span>
+              </div>
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
+                <div class="space-y-1">
+                  <h3 class="text-base font-black leading-snug text-white">Smart Farm Operations, Billing &amp; Harvest Insights.</h3>
+                  <p class="text-[11px] text-emerald-100/80">Built for modern growers, agri-retailers, and FPO cooperatives.</p>
+                </div>
+                <span class="inline-flex items-center justify-center px-3.5 py-2 rounded-xl bg-amber-500 text-slate-950 font-extrabold text-xs whitespace-nowrap shadow">Get Started &rarr;</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mockup 4: Legal Trademark Registration Specimen Sheet (TM-A Form) -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+          <div class="px-4 py-2.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+            <span class="text-xs font-bold text-slate-700">D. Legal Trademark Registration Specimen Sheet (Form TM-A)</span>
+            <span class="text-[11px] font-medium text-slate-500">Indian IP Registry Compliance</span>
+          </div>
+          <div class="p-5 sm:p-6 flex-1 bg-white">
+            <div class="border-2 border-slate-900 rounded-xl p-4 bg-white space-y-3 font-mono">
+              <div class="flex items-center justify-between border-b-2 border-slate-900 pb-2 text-[11px]">
+                <span class="font-bold uppercase">Form TM-A &bull; Device &amp; Word Mark Specimen</span>
+                <span class="px-2 py-0.5 bg-slate-900 text-white font-bold text-[10px]">CLASS 9, 35 &amp; 42</span>
+              </div>
+              <div class="grid grid-cols-12 gap-3 items-center">
+                <!-- Monochrome Black Specimen -->
+                <div class="col-span-6 border border-slate-400 rounded-lg p-2.5 flex flex-col items-center justify-center bg-white">
+                  <div id="mockup-legal-mono" class="w-full"></div>
+                  <span class="text-[8px] font-bold text-slate-700 mt-1.5 uppercase">1) Monochrome B&amp;W Specimen</span>
+                </div>
+                <!-- Full Color Claim Specimen -->
+                <div class="col-span-6 border border-slate-400 rounded-lg p-2.5 flex flex-col items-center justify-center bg-white">
+                  <div id="mockup-legal-color" class="w-full"></div>
+                  <span class="text-[8px] font-bold text-emerald-800 mt-1.5 uppercase">2) Color Claim Specimen</span>
+                </div>
+              </div>
+              <div class="text-[10px] text-slate-700 border-t border-slate-200 pt-2 flex flex-wrap justify-between gap-2">
+                <span><strong>MARK:</strong> FarmWork — Grow Better. Work Smarter.</span>
+                <span><strong>FORMAT:</strong> Solid Vector Paths (Zero Gradients in B&amp;W)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Hidden Canvas for High-Res PNG Export -->
+  <canvas id="export-canvas" class="hidden"></canvas>
+
+  <script>
+    /**
+     * FarmWork Official Horizontal SunLeaf Vector Logo Engine
+     * Exact reconstruction of 'FarmWork_Logo_SunLeaf_Primary (1).jpg':
+     * - Left Emblem (x: 10..500):
+     *   1. Outer golden-orange crescent arc curving from left of 'F' over the sun toward upper-right of 'W'
+     *   2. Rising golden-orange semi-circle sun dome with 7 tapered orange rays radiating around it
+     *   3. Stylized 'F': Bright-to-deep green curved upper bar + dark forest green lower crossbar & stem swooping down to a sharp bottom-left diagonal tip
+     *   4. Detailed dark green tractor silhouette facing right perched on the top green rolling hill curve under the 'F' crossbar
+     *   5. Stylized 'W': Bold vibrant lime-to-deep-green geometric 'W' with sharp bottom vertices & pointed upper-right tip
+     *   6. Large dual-tone green leaf with crisp white central midrib sprouting upward-right from the top-right peak of 'W'
+     *   7. Three sweeping agricultural furrow waves below: upper green wave transitioning into a golden-orange upward-curving arrow pointing toward bottom-right of 'W', middle green-to-orange wave, and lower green wave
+     * - Right Wordmark & Tagline (x: 505..1265):
+     *   8. Bold geometric sans-serif 'FarmWork' ('Farm' in #0A471C deep forest green, 'Work' in #43A815 vibrant leaf green)
+     *   9. Matching smaller dual-tone green leaf with white central vein sprouting upward-right off the top-right corner of 'k'
+     *  10. Horizontal green flanking lines framing 'Grow Better. Work Smarter.' centered underneath 'FarmWork'
+     */
+
+    const VARIANTS = [
+      {
+        id: 'light',
+        name: 'Light Primary',
+        subtitle: 'Exact Original Lockup',
+        stageBg: 'bg-checkerboard-light',
+        badge: 'Light Primary Horizontal'
+      },
+      {
+        id: 'dark',
+        name: 'Dark Mode',
+        subtitle: 'Dark UI & Drawers',
+        stageBg: 'bg-checkerboard-dark',
+        badge: 'Dark Mode UI'
+      },
+      {
+        id: 'app-icon',
+        name: 'App Icon Squircle',
+        subtitle: 'Isolated FW Emblem',
+        stageBg: 'bg-checkerboard-light',
+        badge: 'Mobile App Launcher'
+      },
+      {
+        id: 'mono-black',
+        name: 'Monochrome Black',
+        subtitle: 'TM-A Legal & Thermal',
+        stageBg: 'bg-white',
+        badge: 'TM-A Legal / Thermal Print'
+      },
+      {
+        id: 'mono-white',
+        name: 'Monochrome White',
+        subtitle: 'Dark Watermark / Stamp',
+        stageBg: 'bg-slate-900',
+        badge: 'Inverse Watermark'
+      },
+      {
+        id: 'icon-only',
+        name: 'Emblem Mark Only',
+        subtitle: 'Compact Square Badge',
+        stageBg: 'bg-checkerboard-light',
+        badge: 'FW SunLeaf Emblem'
+      }
+    ];
+
+    let currentVariant = 'light';
+    let currentCodeFormat = 'svg';
+
+    /**
+     * Builds exact vector SVG for FarmWork horizontal lockup & variants
+     */
+    function buildFarmWorkSVG(variant = 'light', showTagline = true, uidPrefix = 'fw') {
+      const isAppIcon = variant === 'app-icon';
+      const isIconOnly = variant === 'icon-only';
+      const isDark = variant === 'dark';
+      const isMonoBlack = variant === 'mono-black';
+      const isMonoWhite = variant === 'mono-white';
+      const isMono = isMonoBlack || isMonoWhite;
+
+      // Exact coordinate viewBox per variant
+      let viewBox = '0 0 1280 390';
+      if (isAppIcon) {
+        viewBox = '0 0 540 540';
+      } else if (isIconOnly) {
+        viewBox = '8 8 505 376';
+      } else if (!showTagline) {
+        viewBox = '0 0 1280 390';
+      }
+
+      const monoColor = isMonoBlack ? '#000000' : '#FFFFFF';
+      const bgCutoutColor = isMonoBlack ? '#FFFFFF' : (isMonoWhite ? '#000000' : (isDark ? '#090D0B' : '#FFFFFF'));
+
+      const farmTextColor = isMono
+        ? monoColor
+        : (isDark ? '#FFFFFF' : '#0A471C');
+
+      const taglineColor = isMono
+        ? monoColor
+        : (isDark ? '#E2E8F0' : '#2C3A30');
+
+      const defs = `
+        <defs>
+          <!-- App Icon Rich Forest Squircle Background -->
+          <linearGradient id="${uidPrefix}-squircle-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#157A2B"/>
+            <stop offset="50%" stop-color="#083B16"/>
+            <stop offset="100%" stop-color="#031C0A"/>
+          </linearGradient>
+
+          <!-- Outer Golden-Orange Crescent & Sun Gradient -->
+          <linearGradient id="${uidPrefix}-sun-grad" x1="0%" y1="30%" x2="100%" y2="70%">
+            <stop offset="0%" stop-color="#F59E0B"/>
+            <stop offset="50%" stop-color="#FF9E00"/>
+            <stop offset="100%" stop-color="#F97316"/>
+          </linearGradient>
+
+          <!-- Stylized 'F' Upper Curved Bar Gradient -->
+          <linearGradient id="${uidPrefix}-f-top-grad" x1="0%" y1="20%" x2="100%" y2="80%">
+            <stop offset="0%" stop-color="#4CC40B"/>
+            <stop offset="30%" stop-color="#178726"/>
+            <stop offset="100%" stop-color="#084B1B"/>
+          </linearGradient>
+
+          <!-- Stylized 'F' Lower Crossbar & Sweeping Stem Gradient -->
+          <linearGradient id="${uidPrefix}-f-stem-grad" x1="15%" y1="0%" x2="65%" y2="100%">
+            <stop offset="0%" stop-color="#0A541F"/>
+            <stop offset="100%" stop-color="#03260D"/>
+          </linearGradient>
+
+          <!-- Stylized 'W' Vibrant Lime to Deep Forest Gradient -->
+          <linearGradient id="${uidPrefix}-w-grad" x1="25%" y1="0%" x2="75%" y2="100%">
+            <stop offset="0%" stop-color="#7EE80C"/>
+            <stop offset="48%" stop-color="#3BA812"/>
+            <stop offset="100%" stop-color="#063B15"/>
+          </linearGradient>
+
+          <!-- Leaf Upper Half & Lower Half Dual-Tone Gradients -->
+          <linearGradient id="${uidPrefix}-leaf-bright" x1="0%" y1="100%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#198223"/>
+            <stop offset="55%" stop-color="#65CC0C"/>
+            <stop offset="100%" stop-color="#9EF01A"/>
+          </linearGradient>
+
+          <linearGradient id="${uidPrefix}-leaf-deep" x1="0%" y1="100%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#073D16"/>
+            <stop offset="65%" stop-color="#1B8523"/>
+            <stop offset="100%" stop-color="#4CB80E"/>
+          </linearGradient>
+
+          <!-- Upper Furrow Wave: Green to Golden-Orange Arrow Transition -->
+          <linearGradient id="${uidPrefix}-wave-arrow-grad" x1="12%" y1="50%" x2="88%" y2="50%">
+            <stop offset="0%" stop-color="#127A25"/>
+            <stop offset="36%" stop-color="#6AC90E"/>
+            <stop offset="62%" stop-color="#F59E0B"/>
+            <stop offset="100%" stop-color="#FF9E00"/>
+          </linearGradient>
+
+          <!-- Middle Furrow Wave: Green to Golden-Amber -->
+          <linearGradient id="${uidPrefix}-wave-mid-grad" x1="15%" y1="50%" x2="85%" y2="50%">
+            <stop offset="0%" stop-color="#1A8A26"/>
+            <stop offset="45%" stop-color="#76D111"/>
+            <stop offset="78%" stop-color="#F59E0B"/>
+            <stop offset="100%" stop-color="#FB923C"/>
+          </linearGradient>
+
+          <!-- Lower Furrow Wave: Vibrant Agri Green -->
+          <linearGradient id="${uidPrefix}-wave-low-grad" x1="0%" y1="50%" x2="100%" y2="50%">
+            <stop offset="0%" stop-color="#147824"/>
+            <stop offset="55%" stop-color="#68C80E"/>
+            <stop offset="100%" stop-color="#84CC16"/>
+          </linearGradient>
+
+          <!-- 'Work' Wordmark Gradient -->
+          <linearGradient id="${uidPrefix}-work-text-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#68CC0B"/>
+            <stop offset="55%" stop-color="#3BA114"/>
+            <stop offset="100%" stop-color="#1F7E18"/>
+          </linearGradient>
+
+          <!-- Tagline Horizontal Fade Rules -->
+          <linearGradient id="${uidPrefix}-rule-left" x1="0%" y1="50%" x2="100%" y2="50%">
+            <stop offset="0%" stop-color="${isMono ? monoColor : '#2E8B1E'}" stop-opacity="${isMono ? '1' : '0'}"/>
+            <stop offset="35%" stop-color="${isMono ? monoColor : '#2E8B1E'}" stop-opacity="1"/>
+            <stop offset="100%" stop-color="${isMono ? monoColor : '#156822'}" stop-opacity="1"/>
+          </linearGradient>
+
+          <linearGradient id="${uidPrefix}-rule-right" x1="0%" y1="50%" x2="100%" y2="50%">
+            <stop offset="0%" stop-color="${isMono ? monoColor : '#156822'}" stop-opacity="1"/>
+            <stop offset="65%" stop-color="${isMono ? monoColor : '#2E8B1E'}" stop-opacity="1"/>
+            <stop offset="100%" stop-color="${isMono ? monoColor : '#2E8B1E'}" stop-opacity="${isMono ? '1' : '0'}"/>
+          </linearGradient>
+        </defs>
+      `;
+
+      // Resolve fills for active variant
+      const sunFill = isMono ? monoColor : `url(#${uidPrefix}-sun-grad)`;
+      const fTopFill = isMono ? monoColor : `url(#${uidPrefix}-f-top-grad)`;
+      const fStemFill = isMono ? monoColor : `url(#${uidPrefix}-f-stem-grad)`;
+      const wFill = isMono ? monoColor : `url(#${uidPrefix}-w-grad)`;
+      const leafBrightFill = isMono ? monoColor : `url(#${uidPrefix}-leaf-bright)`;
+      const leafDeepFill = isMono ? monoColor : `url(#${uidPrefix}-leaf-deep)`;
+      const tractorFill = isMono ? monoColor : (isDark ? '#86EFAC' : '#09441A');
+      const waveArrowFill = isMono ? monoColor : `url(#${uidPrefix}-wave-arrow-grad)`;
+      const waveMidFill = isMono ? monoColor : `url(#${uidPrefix}-wave-mid-grad)`;
+      const waveLowFill = isMono ? monoColor : `url(#${uidPrefix}-wave-low-grad)`;
+      const workWordFill = isMono ? monoColor : `url(#${uidPrefix}-work-text-grad)`;
+
+      // Left Emblem Artwork (x: 16..500, y: 16..375)
+      const emblemGroup = `
+        <g id="${uidPrefix}-emblem">
+          <!-- 1. Outer Golden-Orange Crescent Arch -->
+          <path d="M 82 104
+                   C 146 8, 308 -4, 388 94
+                   C 381 107, 377 121, 375 135
+                   C 316 32, 166 24, 82 104 Z"
+                fill="${sunFill}" />
+
+          <!-- 2. Rising Sun Semi-Circle Dome & 7 Radiating Tapered Rays -->
+          <g fill="${sunFill}">
+            <!-- Semi-Circle Dome -->
+            <path d="M 197 110 A 33 33 0 0 1 263 110 Z" />
+            <!-- 7 Sun Rays (Left-to-Right Fan) -->
+            <!-- Ray 1 (Far Left) -->
+            <rect x="171" y="102" width="19" height="5.5" rx="2.75" transform="rotate(10 180 105)" />
+            <!-- Ray 2 (Upper Left) -->
+            <rect x="179" y="81" width="20" height="5.5" rx="2.75" transform="rotate(34 189 84)" />
+            <!-- Ray 3 (Top Left) -->
+            <rect x="199" y="64" width="20" height="5.5" rx="2.75" transform="rotate(62 209 67)" />
+            <!-- Ray 4 (Top Center Vertical) -->
+            <rect x="227.25" y="54" width="5.5" height="20" rx="2.75" />
+            <!-- Ray 5 (Top Right) -->
+            <rect x="241" y="64" width="20" height="5.5" rx="2.75" transform="rotate(-62 251 67)" />
+            <!-- Ray 6 (Upper Right) -->
+            <rect x="261" y="81" width="20" height="5.5" rx="2.75" transform="rotate(-34 271 84)" />
+            <!-- Ray 7 (Far Right) -->
+            <rect x="270" y="102" width="19" height="5.5" rx="2.75" transform="rotate(-10 280 105)" />
+          </g>
+
+          <!-- 3. Stylized 'F' Top Curved Bar -->
+          <path d="M 18 248
+                   L 18 176
+                   C 18 134, 46 118, 88 118
+                   L 234 118
+                   C 241 118, 245 122, 248 129
+                   L 261 165
+                   L 84 165
+                   C 69 165, 65 172, 65 186
+                   L 65 190
+                   C 42 199, 25 218, 18 248 Z"
+                fill="${fTopFill}" />
+
+          <!-- 4. Stylized 'F' Lower Crossbar & Sweeping Diagonal-Cut Stem -->
+          <path d="M 18 344
+                   L 18 254
+                   C 18 209, 44 191, 86 191
+                   L 199 191
+                   L 178 234
+                   L 85 234
+                   C 72 234, 68 241, 68 255
+                   L 68 303
+                   Z"
+                fill="${fStemFill}" />
+
+          <!-- 5. Detailed Tractor Silhouette on Rolling Hill Crest -->
+          <g transform="translate(148, 255) scale(0.95)" fill="${tractorFill}">
+            <!-- Cab Roof & Window Cutouts -->
+            <path d="M 30 2 L 55 2 L 58 20 L 28 20 Z M 33 5 L 32 18 L 43 18 L 43 5 Z M 46 5 L 46 18 L 54 18 L 52 5 Z" fill-rule="evenodd"/>
+            <!-- Vertical Exhaust Stack -->
+            <rect x="19" y="5" width="3.2" height="13" rx="1.2"/>
+            <!-- Engine Hood & Body -->
+            <path d="M 10 21 C 10 17, 14 16, 20 16 L 58 16 L 60 28 L 10 28 Z"/>
+            <!-- Rear Wheel Arch Fender -->
+            <path d="M 41 19 C 50 17, 61 21, 65 29 L 59 31 C 56 25, 49 23, 41 24 Z"/>
+            <!-- Rear Large Tire -->
+            <circle cx="52" cy="34" r="11"/>
+            <circle cx="52" cy="34" r="5.2" fill="${bgCutoutColor}"/>
+            <circle cx="52" cy="34" r="2.3"/>
+            <!-- Front Small Tire -->
+            <circle cx="17" cy="36" r="7.5"/>
+            <circle cx="17" cy="36" r="3.4" fill="${bgCutoutColor}"/>
+            <circle cx="17" cy="36" r="1.6"/>
+          </g>
+
+          <!-- 6. Stylized 'W' Monogram -->
+          <path d="M 203 178
+                   L 259 178
+                   L 297 271
+                   L 330 190
+                   C 334 180, 342 175, 353 175
+                   C 364 175, 372 180, 376 190
+                   L 409 271
+                   L 442 195
+                   C 448 181, 461 174, 478 171
+                   L 500 167
+                   L 447 289
+                   L 391 321
+                   L 353 237
+                   L 315 313
+                   L 259 294
+                   Z"
+                fill="${wFill}" />
+
+          <!-- 7. Large Dual-Tone Leaf Sprouting from Top-Right of 'W' with Crisp White Vein -->
+          <g id="${uidPrefix}-emblem-leaf">
+            <!-- Left / Upper Leaf Blade -->
+            <path d="M 381 200
+                     C 374 152, 391 106, 434 83
+                     C 461 68, 488 60, 507 39
+                     C 482 76, 444 98, 414 126
+                     C 394 145, 385 170, 381 200 Z"
+                  fill="${leafBrightFill}" />
+            <!-- Right / Lower Leaf Blade (Separated by crisp central vein gap) -->
+            <path d="M 396 181
+                     C 405 144, 432 114, 478 82
+                     C 492 71, 502 58, 508 42
+                     C 513 96, 495 137, 452 149
+                     C 426 156, 409 162, 396 181 Z"
+                  fill="${leafDeepFill}" />
+          </g>
+
+          <!-- 8. Three Sweeping Agricultural Furrow Waves + Golden Upward Arrow -->
+          <!-- Upper Wave transitioning into Golden-Orange Upward Arrow -->
+          <path d="M 46 334
+                   C 122 288, 214 288, 294 322
+                   C 344 344, 386 340, 414 313
+                   L 403 306
+                   L 442 296
+                   L 442 336
+                   L 430 327
+                   C 392 364, 336 364, 276 336
+                   C 202 302, 118 300, 46 334 Z"
+                fill="${waveArrowFill}" />
+
+          <!-- Middle Green-to-Orange Furrow Wave -->
+          <path d="M 35 352
+                   C 108 306, 198 308, 272 342
+                   C 316 362, 352 366, 380 356
+                   C 348 372, 306 368, 256 346
+                   C 186 316, 104 316, 35 352 Z"
+                fill="${waveMidFill}" />
+
+          <!-- Lower Vibrant Green Furrow Wave -->
+          <path d="M 66 346
+                   C 132 326, 196 336, 246 364
+                   C 258 371, 268 376, 278 380
+                   C 254 382, 232 376, 208 362
+                   C 164 338, 114 334, 66 346 Z"
+                fill="${waveLowFill}" />
+        </g>
+      `;
+
+      // Right Wordmark 'FarmWork', Secondary Leaf on 'k', and Tagline
+      const typographyGroup = `
+        <g id="${uidPrefix}-typography">
+          <!-- Main 'FarmWork' Wordmark -->
+          <text x="512" y="254"
+                font-family="'Inter', 'Segoe UI', Arial, Helvetica, sans-serif"
+                font-weight="800"
+                font-size="154"
+                letter-spacing="-4.5">
+            <tspan fill="${farmTextColor}">Farm</tspan><tspan fill="${workWordFill}">Work</tspan>
+          </text>
+
+          <!-- Matching Secondary Leaf Sprouting from Top-Right of 'k' -->
+          <g id="${uidPrefix}-k-leaf" transform="translate(1152, 62) scale(0.95)">
+            <!-- Left / Upper Leaf Blade -->
+            <path d="M 4 102
+                     C -1 70, 10 39, 39 24
+                     C 57 14, 75 9, 88 -5
+                     C 71 20, 46 34, 26 53
+                     C 12 66, 6 82, 4 102 Z"
+                  fill="${leafBrightFill}" />
+            <!-- Right / Lower Leaf Blade -->
+            <path d="M 14 89
+                     C 20 65, 38 45, 69 23
+                     C 78 16, 85 7, 89 -3
+                     C 92 33, 80 60, 51 68
+                     C 34 73, 22 77, 14 89 Z"
+                  fill="${leafDeepFill}" />
+          </g>
+
+          ${showTagline ? `
+          <!-- Left Flanking Fade Rule -->
+          <rect x="494" y="294" width="94" height="3.5" rx="1.75" fill="url(#${uidPrefix}-rule-left)" />
+
+          <!-- Tagline: Grow Better. Work Smarter. -->
+          <text x="884" y="307"
+                text-anchor="middle"
+                font-family="'Inter', 'Segoe UI', Arial, Helvetica, sans-serif"
+                font-weight="600"
+                font-size="38.5"
+                letter-spacing="0.4"
+                fill="${taglineColor}">Grow Better. Work Smarter.</text>
+
+          <!-- Right Flanking Fade Rule -->
+          <rect x="1180" y="294" width="94" height="3.5" rx="1.75" fill="url(#${uidPrefix}-rule-right)" />
+          ` : ''}
+        </g>
+      `;
+
+      // App Icon Squircle Assembly (Centers the exact FW SunLeaf emblem inside a rounded square)
+      if (isAppIcon) {
+        return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${viewBox}" width="100%" height="100%" role="img" aria-label="FarmWork App Icon">
+          ${defs}
+          <rect x="12" y="12" width="516" height="516" rx="118" ry="118" fill="url(#${uidPrefix}-squircle-bg)" />
+          <rect x="14" y="14" width="512" height="512" rx="116" ry="116" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="3" />
+          <g transform="translate(36, 92) scale(0.92)">
+            ${emblemGroup}
+          </g>
+        </svg>`;
+      }
+
+      // Standard Horizontal Lockup or Emblem-Only Mark
+      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${viewBox}" width="100%" height="100%" role="img" aria-label="FarmWork — Grow Better. Work Smarter.">
+        ${defs}
+        ${emblemGroup}
+        ${isIconOnly ? '' : typographyGroup}
+      </svg>`;
+    }
+
+    /**
+     * Converts raw SVG string into a clean React JSX functional component string
+     */
+    function buildReactComponentCode(svgString) {
+      const jsxSvg = svgString
+        .replace(/xmlns="http:\/\/www\.w3\.org\/2000\/svg"/, 'xmlns="http://www.w3.org/2000/svg" {...props}')
+        .replace(/fill-rule=/g, 'fillRule=')
+        .replace(/clip-rule=/g, 'clipRule=')
+        .replace(/stroke-width=/g, 'strokeWidth=')
+        .replace(/stroke-linecap=/g, 'strokeLinecap=')
+        .replace(/stroke-linejoin=/g, 'strokeLinejoin=')
+        .replace(/stop-color=/g, 'stopColor=')
+        .replace(/stop-opacity=/g, 'stopOpacity=')
+        .replace(/font-family=/g, 'fontFamily=')
+        .replace(/font-weight=/g, 'fontWeight=')
+        .replace(/font-size=/g, 'fontSize=')
+        .replace(/letter-spacing=/g, 'letterSpacing=')
+        .replace(/text-anchor=/g, 'textAnchor=');
+
+      return `import React from 'react';
+
+export function FarmWorkLogo(props) {
+  return (
+    ${jsxSvg.split('\n').join('\n    ')}
+  );
+}`;
+    }
+
+    /**
+     * Renders Variant Switcher Buttons
+     */
+    function renderVariantTabs() {
+      const container = document.getElementById('variant-tabs');
+      container.innerHTML = VARIANTS.map(v => {
+        const active = v.id === currentVariant;
+        return `
+          <button onclick="selectVariant('${v.id}')"
+                  class="text-left px-3 py-2.5 rounded-xl border transition-all flex flex-col justify-between ${
+                    active
+                      ? 'bg-emerald-900 text-white border-emerald-800 shadow-sm ring-2 ring-emerald-500/30'
+                      : 'bg-white text-slate-700 border-slate-200 hover:border-emerald-300 hover:bg-emerald-50/40'
+                  }">
+            <span class="text-xs font-bold leading-tight">${v.name}</span>
+            <span class="text-[10px] mt-0.5 ${active ? 'text-emerald-200' : 'text-slate-400'}">${v.subtitle}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    /**
+     * Selects a variant and re-renders the studio stage & developer code
+     */
+    function selectVariant(id) {
+      currentVariant = id;
+      const variantObj = VARIANTS.find(v => v.id === id);
+
+      const taglineCheckbox = document.getElementById('toggle-tagline');
+      if (id === 'icon-only' || id === 'app-icon') {
+        taglineCheckbox.disabled = true;
+      } else {
+        taglineCheckbox.disabled = false;
+      }
+
+      const stage = document.getElementById('logo-stage');
+      stage.className = `relative min-h-[320px] sm:min-h-[390px] flex items-center justify-center p-6 sm:p-10 transition-colors duration-300 overflow-hidden ${variantObj.stageBg}`;
+
+      document.getElementById('variant-badge').textContent = variantObj.badge;
+
+      const dimLabel = document.getElementById('stage-dimensions');
+      const guideVbLabel = document.getElementById('guide-vb-label');
+      if (id === 'app-icon') {
+        dimLabel.textContent = 'Aspect Ratio: 1 : 1 Square Squircle • 540×540';
+        guideVbLabel.textContent = 'App Icon ViewBox 540×540';
+      } else if (id === 'icon-only') {
+        dimLabel.textContent = 'Aspect Ratio: 1.34 : 1 Emblem Mark • 505×376';
+        guideVbLabel.textContent = 'Emblem ViewBox 505×376';
+      } else {
+        dimLabel.textContent = 'Aspect Ratio: 3.28 : 1 Horizontal Lockup • 1280×390';
+        guideVbLabel.textContent = 'Horizontal ViewBox 1280×390';
+      }
+
+      renderVariantTabs();
+      renderStage();
+    }
+
+    /**
+     * Responsive width slider handler (120px to 620px preview)
+     */
+    function updateResponsiveWidth(val) {
+      const px = parseInt(val, 10);
+      const wrapper = document.getElementById('master-svg-wrapper');
+      wrapper.style.maxWidth = `${px}px`;
+
+      let breakpointTag = 'Desktop';
+      if (px <= 180) breakpointTag = 'Mobile Navbar';
+      else if (px <= 320) breakpointTag = 'Invoice / Drawer';
+      else if (px <= 460) breakpointTag = 'Tablet / Card';
+
+      document.getElementById('responsive-width-readout').textContent = `${px}px (${breakpointTag})`;
+    }
+
+    function resetResponsiveWidth() {
+      const slider = document.getElementById('responsive-slider');
+      slider.value = 540;
+      updateResponsiveWidth(540);
+    }
+
+    /**
+     * Switch between SVG and React JSX code display
+     */
+    function setCodeFormat(fmt) {
+      currentCodeFormat = fmt;
+      const btnSvg = document.getElementById('tab-code-svg');
+      const btnJsx = document.getElementById('tab-code-jsx');
+      const copyLabel = document.getElementById('copy-code-btn-label');
+
+      if (fmt === 'svg') {
+        btnSvg.className = 'px-2.5 py-1 rounded-lg text-xs font-mono font-bold bg-emerald-600 text-white transition';
+        btnJsx.className = 'px-2.5 py-1 rounded-lg text-xs font-mono font-semibold text-slate-400 hover:text-white transition';
+        copyLabel.textContent = 'Copy SVG';
+      } else {
+        btnJsx.className = 'px-2.5 py-1 rounded-lg text-xs font-mono font-bold bg-emerald-600 text-white transition';
+        btnSvg.className = 'px-2.5 py-1 rounded-lg text-xs font-mono font-semibold text-slate-400 hover:text-white transition';
+        copyLabel.textContent = 'Copy JSX';
+      }
+      renderStage();
+    }
+
+    /**
+     * Renders the active SVG on the main stage and updates the developer code box
+     */
+    function renderStage() {
+      const showTagline = document.getElementById('toggle-tagline').checked;
+      const wrapper = document.getElementById('master-svg-wrapper');
+
+      const stageSvg = buildFarmWorkSVG(currentVariant, showTagline, 'stage-fw');
+      wrapper.innerHTML = stageSvg;
+
+      const cleanExportSvg = buildFarmWorkSVG(currentVariant, showTagline, 'farmwork');
+      const codeOutput = currentCodeFormat === 'jsx'
+        ? buildReactComponentCode(cleanExportSvg)
+        : cleanExportSvg;
+
+      document.getElementById('svg-code-box').textContent = codeOutput;
+    }
+
+    /**
+     * Renders all live deployment context mockups
+     */
+    function renderStaticMockups() {
+      document.getElementById('header-mini-logo').innerHTML = buildFarmWorkSVG('app-icon', true, 'hdr-mini');
+      document.getElementById('mockup-navbar-logo').innerHTML = buildFarmWorkSVG('light', true, 'mock-nav');
+      document.getElementById('mockup-app-squircle').innerHTML = buildFarmWorkSVG('app-icon', true, 'mock-sq');
+      document.getElementById('mockup-dark-logo').innerHTML = buildFarmWorkSVG('dark', true, 'mock-dk');
+      document.getElementById('mockup-invoice-logo').innerHTML = buildFarmWorkSVG('light', true, 'mock-inv');
+      document.getElementById('mockup-thermal-logo').innerHTML = buildFarmWorkSVG('mono-black', true, 'mock-th');
+      document.getElementById('mockup-social-logo').innerHTML = buildFarmWorkSVG('light', true, 'mock-soc');
+      document.getElementById('mockup-legal-mono').innerHTML = buildFarmWorkSVG('mono-black', true, 'mock-leg-m');
+      document.getElementById('mockup-legal-color').innerHTML = buildFarmWorkSVG('light', true, 'mock-leg-c');
+    }
+
+    function renderAll() {
+      renderVariantTabs();
+      renderStage();
+      renderStaticMockups();
+    }
+
+    function toggleGuides() {
+      const checked = document.getElementById('toggle-guides').checked;
+      const guides = document.getElementById('safezone-guides');
+      if (checked) {
+        guides.classList.remove('hidden');
+      } else {
+        guides.classList.add('hidden');
+      }
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const bgClass = type === 'success' ? 'bg-slate-900 text-white border-emerald-500/40' : 'bg-amber-900 text-white border-amber-400';
+      toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl border shadow-lg text-xs sm:text-sm font-semibold transition-all duration-300 translate-y-2 opacity-0 ${bgClass}`;
+      toast.innerHTML = `
+        <span class="w-2 h-2 rounded-full bg-emerald-400 flex-shrink-0"></span>
+        <span>${message}</span>
+      `;
+      container.appendChild(toast);
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      });
+      setTimeout(() => {
+        toast.classList.add('translate-y-2', 'opacity-0');
+        setTimeout(() => toast.remove(), 300);
+      }, 2800);
+    }
+
+    function copyText(text) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast(`Copied ${text.length > 30 ? 'code snippet' : text} to clipboard!`);
+      } catch (err) {
+        showToast('Unable to copy text', 'warn');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function copySvgCode() {
+      const showTagline = document.getElementById('toggle-tagline').checked;
+      const svgCode = buildFarmWorkSVG(currentVariant, showTagline, 'farmwork');
+      copyText(svgCode);
+      showToast(`Copied clean ${currentVariant.toUpperCase()} SVG code!`);
+    }
+
+    function copyActiveCode() {
+      const showTagline = document.getElementById('toggle-tagline').checked;
+      const svgCode = buildFarmWorkSVG(currentVariant, showTagline, 'farmwork');
+      const payload = currentCodeFormat === 'jsx' ? buildReactComponentCode(svgCode) : svgCode;
+      copyText(payload);
+      showToast(`Copied ${currentCodeFormat.toUpperCase()} code (${currentVariant})!`);
+    }
+
+    function downloadSvgFile() {
+      const showTagline = document.getElementById('toggle-tagline').checked;
+      const svgCode = buildFarmWorkSVG(currentVariant, showTagline, 'farmwork');
+      const blob = new Blob([svgCode], { type: 'image/svg+xml;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `FarmWork-SunLeaf-${currentVariant}.svg`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast(`Exported FarmWork-SunLeaf-${currentVariant}.svg`);
+    }
+
+    function exportPngInternal(variantId, targetWidth, bgMode) {
+      const showTagline = document.getElementById('toggle-tagline').checked;
+      const svgString = buildFarmWorkSVG(variantId, showTagline, 'export-fw');
+
+      let vbW = 1280, vbH = 390;
+      if (variantId === 'app-icon') {
+        vbW = 540; vbH = 540;
+      } else if (variantId === 'icon-only') {
+        vbW = 505; vbH = 376;
+      }
+
+      const targetHeight = Math.round(targetWidth * (vbH / vbW));
+      const canvas = document.getElementById('export-canvas');
+      canvas.width = targetWidth;
+      canvas.height = targetHeight;
+      const ctx = canvas.getContext('2d');
+
+      const img = new Image();
+      const svgBlob = new Blob([svgString], { type: 'image/svg+xml;charset=utf-8' });
+      const url = URL.createObjectURL(svgBlob);
+
+      img.onload = function () {
+        ctx.clearRect(0, 0, targetWidth, targetHeight);
+        if (bgMode === 'white') {
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fillRect(0, 0, targetWidth, targetHeight);
+        } else if (bgMode === 'dark') {
+          ctx.fillStyle = '#07170D';
+          ctx.fillRect(0, 0, targetWidth, targetHeight);
+        }
+        ctx.drawImage(img, 0, 0, targetWidth, targetHeight);
+        URL.revokeObjectURL(url);
+
+        canvas.toBlob(function (pngBlob) {
+          const pngUrl = URL.createObjectURL(pngBlob);
+          const a = document.createElement('a');
+          a.href = pngUrl;
+          a.download = `FarmWork-SunLeaf-${variantId}-${targetWidth}px.png`;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(pngUrl);
+          showToast(`Exported ${targetWidth}×${targetHeight}px PNG (${variantId})`);
+        }, 'image/png');
+      };
+
+      img.src = url;
+    }
+
+    function downloadPngFile() {
+      const width = parseInt(document.getElementById('export-size').value, 10) || 1024;
+      const bg = document.getElementById('export-bg').value || 'transparent';
+      exportPngInternal(currentVariant, width, bg);
+    }
+
+    function quickExportPreset(variantId, width, bg) {
+      selectVariant(variantId);
+      exportPngInternal(variantId, width, bg);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderAll();
+    });
+  </script>
+</body>
+</html>
