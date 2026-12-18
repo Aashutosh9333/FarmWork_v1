@@ -10,6 +10,7 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import useAuth from '../../hooks/useAuth.js';
 import { ROLES, ROLE_HOME } from '../../utils/constants.js';
+import farmworkLogo from '../../assets/images/farmwork-logo.svg';
 
 const ROLE_CARDS = [
   { value: ROLES.FARMER, label: 'Farmer', hint: 'Book tractor work, buy inputs' },
@@ -119,9 +120,10 @@ export default function Register() {
   return (
     <main className="min-h-screen bg-[#F2F6F3] flex items-center justify-center p-4 py-8">
       <section className="w-full max-w-xl bg-white rounded-2xl shadow-lg border border-[#E1EAE3] overflow-hidden">
-        <div className="bg-[#073B18] text-white p-6 text-center">
-          <h1 className="text-3xl font-bold">FarmWork</h1>
-          <p className="text-sm mt-1 text-green-100">Grow Better. Work Smarter.</p>
+        <div className="bg-white p-4 flex justify-center border-b border-[#E1EAE3]">
+          <img src={farmworkLogo} 
+          alt="FarmWorl-Grow Better. Work Smarter." 
+          className="h-16 sm:h-20 w-auto" />
         </div>
 
         <form onSubmit={handleSubmit} className="p-6 space-y-4">

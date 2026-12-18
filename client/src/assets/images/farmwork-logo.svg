@@ -1,0 +1,284 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 390" width="100%" height="100%" role="img" aria-label="FarmWork — Grow Better. Work Smarter.">
+        
+        <defs>
+          <!-- App Icon Rich Forest Squircle Background -->
+          <linearGradient id="fw-squircle-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#157A2B"/>
+            <stop offset="50%" stop-color="#083B16"/>
+            <stop offset="100%" stop-color="#031C0A"/>
+          </linearGradient>
+
+          <!-- Outer Golden-Orange Crescent & Sun Gradient -->
+          <linearGradient id="fw-sun-grad" x1="0%" y1="30%" x2="100%" y2="70%">
+            <stop offset="0%" stop-color="#F59E0B"/>
+            <stop offset="50%" stop-color="#FF9E00"/>
+            <stop offset="100%" stop-color="#F97316"/>
+          </linearGradient>
+
+          <!-- Stylized 'F' Upper Curved Bar Gradient -->
+          <linearGradient id="fw-f-top-grad" x1="0%" y1="20%" x2="100%" y2="80%">
+            <stop offset="0%" stop-color="#4CC40B"/>
+            <stop offset="30%" stop-color="#178726"/>
+            <stop offset="100%" stop-color="#084B1B"/>
+          </linearGradient>
+
+          <!-- Stylized 'F' Lower Crossbar & Sweeping Stem Gradient -->
+          <linearGradient id="fw-f-stem-grad" x1="15%" y1="0%" x2="65%" y2="100%">
+            <stop offset="0%" stop-color="#0A541F"/>
+            <stop offset="100%" stop-color="#03260D"/>
+          </linearGradient>
+
+          <!-- Stylized 'W' Vibrant Lime to Deep Forest Gradient -->
+          <linearGradient id="fw-w-grad" x1="25%" y1="0%" x2="75%" y2="100%">
+            <stop offset="0%" stop-color="#7EE80C"/>
+            <stop offset="48%" stop-color="#3BA812"/>
+            <stop offset="100%" stop-color="#063B15"/>
+          </linearGradient>
+
+          <!-- Leaf Upper Half & Lower Half Dual-Tone Gradients -->
+          <linearGradient id="fw-leaf-bright" x1="0%" y1="100%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#198223"/>
+            <stop offset="55%" stop-color="#65CC0C"/>
+            <stop offset="100%" stop-color="#9EF01A"/>
+          </linearGradient>
+
+          <linearGradient id="fw-leaf-deep" x1="0%" y1="100%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#073D16"/>
+            <stop offset="65%" stop-color="#1B8523"/>
+            <stop offset="100%" stop-color="#4CB80E"/>
+          </linearGradient>
+
+          <!-- Upper Furrow Wave: Green to Golden-Orange Arrow Transition -->
+          <linearGradient id="fw-wave-arrow-grad" x1="12%" y1="50%" x2="88%" y2="50%">
+            <stop offset="0%" stop-color="#127A25"/>
+            <stop offset="36%" stop-color="#6AC90E"/>
+            <stop offset="62%" stop-color="#F59E0B"/>
+            <stop offset="100%" stop-color="#FF9E00"/>
+          </linearGradient>
+
+          <!-- Middle Furrow Wave: Green to Golden-Amber -->
+          <linearGradient id="fw-wave-mid-grad" x1="15%" y1="50%" x2="85%" y2="50%">
+            <stop offset="0%" stop-color="#1A8A26"/>
+            <stop offset="45%" stop-color="#76D111"/>
+            <stop offset="78%" stop-color="#F59E0B"/>
+            <stop offset="100%" stop-color="#FB923C"/>
+          </linearGradient>
+
+          <!-- Lower Furrow Wave: Vibrant Agri Green -->
+          <linearGradient id="fw-wave-low-grad" x1="0%" y1="50%" x2="100%" y2="50%">
+            <stop offset="0%" stop-color="#147824"/>
+            <stop offset="55%" stop-color="#68C80E"/>
+            <stop offset="100%" stop-color="#84CC16"/>
+          </linearGradient>
+
+          <!-- 'Work' Wordmark Gradient -->
+          <linearGradient id="fw-work-text-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#68CC0B"/>
+            <stop offset="55%" stop-color="#3BA114"/>
+            <stop offset="100%" stop-color="#1F7E18"/>
+          </linearGradient>
+
+          <!-- Tagline Horizontal Fade Rules -->
+          <linearGradient id="fw-rule-left" x1="0%" y1="50%" x2="100%" y2="50%">
+            <stop offset="0%" stop-color="#2E8B1E" stop-opacity="0"/>
+            <stop offset="35%" stop-color="#2E8B1E" stop-opacity="1"/>
+            <stop offset="100%" stop-color="#156822" stop-opacity="1"/>
+          </linearGradient>
+
+          <linearGradient id="fw-rule-right" x1="0%" y1="50%" x2="100%" y2="50%">
+            <stop offset="0%" stop-color="#156822" stop-opacity="1"/>
+            <stop offset="65%" stop-color="#2E8B1E" stop-opacity="1"/>
+            <stop offset="100%" stop-color="#2E8B1E" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+      
+        
+        <g id="fw-emblem">
+          <!-- 1. Outer Golden-Orange Crescent Arch -->
+          <path d="M 82 104
+                   C 146 8, 308 -4, 388 94
+                   C 381 107, 377 121, 375 135
+                   C 316 32, 166 24, 82 104 Z"
+                fill="url(#fw-sun-grad)" />
+
+          <!-- 2. Rising Sun Semi-Circle Dome & 7 Radiating Tapered Rays -->
+          <g fill="url(#fw-sun-grad)">
+            <!-- Semi-Circle Dome -->
+            <path d="M 197 110 A 33 33 0 0 1 263 110 Z" />
+            <!-- 7 Sun Rays (Left-to-Right Fan) -->
+            <!-- Ray 1 (Far Left) -->
+            <rect x="171" y="102" width="19" height="5.5" rx="2.75" transform="rotate(10 180 105)" />
+            <!-- Ray 2 (Upper Left) -->
+            <rect x="179" y="81" width="20" height="5.5" rx="2.75" transform="rotate(34 189 84)" />
+            <!-- Ray 3 (Top Left) -->
+            <rect x="199" y="64" width="20" height="5.5" rx="2.75" transform="rotate(62 209 67)" />
+            <!-- Ray 4 (Top Center Vertical) -->
+            <rect x="227.25" y="54" width="5.5" height="20" rx="2.75" />
+            <!-- Ray 5 (Top Right) -->
+            <rect x="241" y="64" width="20" height="5.5" rx="2.75" transform="rotate(-62 251 67)" />
+            <!-- Ray 6 (Upper Right) -->
+            <rect x="261" y="81" width="20" height="5.5" rx="2.75" transform="rotate(-34 271 84)" />
+            <!-- Ray 7 (Far Right) -->
+            <rect x="270" y="102" width="19" height="5.5" rx="2.75" transform="rotate(-10 280 105)" />
+          </g>
+
+          <!-- 3. Stylized 'F' Top Curved Bar -->
+          <path d="M 18 248
+                   L 18 176
+                   C 18 134, 46 118, 88 118
+                   L 234 118
+                   C 241 118, 245 122, 248 129
+                   L 261 165
+                   L 84 165
+                   C 69 165, 65 172, 65 186
+                   L 65 190
+                   C 42 199, 25 218, 18 248 Z"
+                fill="url(#fw-f-top-grad)" />
+
+          <!-- 4. Stylized 'F' Lower Crossbar & Sweeping Diagonal-Cut Stem -->
+          <path d="M 18 344
+                   L 18 254
+                   C 18 209, 44 191, 86 191
+                   L 199 191
+                   L 178 234
+                   L 85 234
+                   C 72 234, 68 241, 68 255
+                   L 68 303
+                   Z"
+                fill="url(#fw-f-stem-grad)" />
+
+          <!-- 5. Detailed Tractor Silhouette on Rolling Hill Crest -->
+          <g transform="translate(148, 255) scale(0.95)" fill="#09441A">
+            <!-- Cab Roof & Window Cutouts -->
+            <path d="M 30 2 L 55 2 L 58 20 L 28 20 Z M 33 5 L 32 18 L 43 18 L 43 5 Z M 46 5 L 46 18 L 54 18 L 52 5 Z" fill-rule="evenodd"/>
+            <!-- Vertical Exhaust Stack -->
+            <rect x="19" y="5" width="3.2" height="13" rx="1.2"/>
+            <!-- Engine Hood & Body -->
+            <path d="M 10 21 C 10 17, 14 16, 20 16 L 58 16 L 60 28 L 10 28 Z"/>
+            <!-- Rear Wheel Arch Fender -->
+            <path d="M 41 19 C 50 17, 61 21, 65 29 L 59 31 C 56 25, 49 23, 41 24 Z"/>
+            <!-- Rear Large Tire -->
+            <circle cx="52" cy="34" r="11"/>
+            <circle cx="52" cy="34" r="5.2" fill="#FFFFFF"/>
+            <circle cx="52" cy="34" r="2.3"/>
+            <!-- Front Small Tire -->
+            <circle cx="17" cy="36" r="7.5"/>
+            <circle cx="17" cy="36" r="3.4" fill="#FFFFFF"/>
+            <circle cx="17" cy="36" r="1.6"/>
+          </g>
+
+          <!-- 6. Stylized 'W' Monogram -->
+          <path d="M 203 178
+                   L 259 178
+                   L 297 271
+                   L 330 190
+                   C 334 180, 342 175, 353 175
+                   C 364 175, 372 180, 376 190
+                   L 409 271
+                   L 442 195
+                   C 448 181, 461 174, 478 171
+                   L 500 167
+                   L 447 289
+                   L 391 321
+                   L 353 237
+                   L 315 313
+                   L 259 294
+                   Z"
+                fill="url(#fw-w-grad)" />
+
+          <!-- 7. Large Dual-Tone Leaf Sprouting from Top-Right of 'W' with Crisp White Vein -->
+          <g id="fw-emblem-leaf">
+            <!-- Left / Upper Leaf Blade -->
+            <path d="M 381 200
+                     C 374 152, 391 106, 434 83
+                     C 461 68, 488 60, 507 39
+                     C 482 76, 444 98, 414 126
+                     C 394 145, 385 170, 381 200 Z"
+                  fill="url(#fw-leaf-bright)" />
+            <!-- Right / Lower Leaf Blade (Separated by crisp central vein gap) -->
+            <path d="M 396 181
+                     C 405 144, 432 114, 478 82
+                     C 492 71, 502 58, 508 42
+                     C 513 96, 495 137, 452 149
+                     C 426 156, 409 162, 396 181 Z"
+                  fill="url(#fw-leaf-deep)" />
+          </g>
+
+          <!-- 8. Three Sweeping Agricultural Furrow Waves + Golden Upward Arrow -->
+          <!-- Upper Wave transitioning into Golden-Orange Upward Arrow -->
+          <path d="M 46 334
+                   C 122 288, 214 288, 294 322
+                   C 344 344, 386 340, 414 313
+                   L 403 306
+                   L 442 296
+                   L 442 336
+                   L 430 327
+                   C 392 364, 336 364, 276 336
+                   C 202 302, 118 300, 46 334 Z"
+                fill="url(#fw-wave-arrow-grad)" />
+
+          <!-- Middle Green-to-Orange Furrow Wave -->
+          <path d="M 35 352
+                   C 108 306, 198 308, 272 342
+                   C 316 362, 352 366, 380 356
+                   C 348 372, 306 368, 256 346
+                   C 186 316, 104 316, 35 352 Z"
+                fill="url(#fw-wave-mid-grad)" />
+
+          <!-- Lower Vibrant Green Furrow Wave -->
+          <path d="M 66 346
+                   C 132 326, 196 336, 246 364
+                   C 258 371, 268 376, 278 380
+                   C 254 382, 232 376, 208 362
+                   C 164 338, 114 334, 66 346 Z"
+                fill="url(#fw-wave-low-grad)" />
+        </g>
+      
+        
+        <g id="fw-typography">
+          <!-- Main 'FarmWork' Wordmark -->
+          <text x="512" y="254"
+                font-family="'Inter', 'Segoe UI', Arial, Helvetica, sans-serif"
+                font-weight="800"
+                font-size="154"
+                letter-spacing="-4.5">
+            <tspan fill="#0A471C">Farm</tspan><tspan fill="url(#fw-work-text-grad)">Work</tspan>
+          </text>
+
+          <!-- Matching Secondary Leaf Sprouting from Top-Right of 'k' -->
+          <g id="fw-k-leaf" transform="translate(1152, 62) scale(0.95)">
+            <!-- Left / Upper Leaf Blade -->
+            <path d="M 4 102
+                     C -1 70, 10 39, 39 24
+                     C 57 14, 75 9, 88 -5
+                     C 71 20, 46 34, 26 53
+                     C 12 66, 6 82, 4 102 Z"
+                  fill="url(#fw-leaf-bright)" />
+            <!-- Right / Lower Leaf Blade -->
+            <path d="M 14 89
+                     C 20 65, 38 45, 69 23
+                     C 78 16, 85 7, 89 -3
+                     C 92 33, 80 60, 51 68
+                     C 34 73, 22 77, 14 89 Z"
+                  fill="url(#fw-leaf-deep)" />
+          </g>
+
+          
+          <!-- Left Flanking Fade Rule -->
+          <rect x="494" y="294" width="94" height="3.5" rx="1.75" fill="url(#fw-rule-left)" />
+
+          <!-- Tagline: Grow Better. Work Smarter. -->
+          <text x="884" y="307"
+                text-anchor="middle"
+                font-family="'Inter', 'Segoe UI', Arial, Helvetica, sans-serif"
+                font-weight="600"
+                font-size="38.5"
+                letter-spacing="0.4"
+                fill="#2C3A30">Grow Better. Work Smarter.</text>
+
+          <!-- Right Flanking Fade Rule -->
+          <rect x="1180" y="294" width="94" height="3.5" rx="1.75" fill="url(#fw-rule-right)" />
+          
+        </g>
+      
+      </svg>
