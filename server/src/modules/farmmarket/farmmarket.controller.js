@@ -7,4 +7,37 @@
  */
 
 // TODO: controller functions calling service; keep thin.
-export {};
+import asyncHandler from '../../utils/asyncHandler.js';
+import * as service from './farmmarket.service.js';
+
+export const create = asyncHandler(async (req, res) => {
+  const listing = await service.createListing(req.user, req.body);
+  res.status(201).json({ success: true, data: { listing } });
+});
+export const browse = asyncHandler(async (req, res) => {
+  res.json({ success: true, data: { listings: await service.browse(req.query) } });
+});
+export const mine = asyncHandler(async (req, res) => {
+  res.json({ success: true, data: { listings: await service.myListings(req.user.id) } });
+});
+export const detail = asyncHandler(async (req, res) => {
+  res.json({ success: true, data: { listing: await service.getListing(req.params.id) } });
+});
+export const changeStatus = asyncHandler(async (req, res) => {
+  const listing = await service.changeListingStatus(req.user, req.params.id, req.body.status);
+  res.json({ success: true, data: { listing } });
+});
+export const sendEnquiry = asyncHandler(async (req, res) => {
+  const enquiry = await service.sendEnquiry(req.user, req.params.id, req.body.message);
+  res.status(201).json({ success: true, data: { enquiry } });
+});
+export const sent = asyncHandler(async (req, res) => {
+  res.json({ success: true, data: { enquiries: await service.sentEnquiries(req.user.id) } });
+});
+export const received = asyncHandler(async (req, res) => {
+  res.json({ success: true, data: { enquiries: await service.receivedEnquiries(req.user.id) } });
+});
+export const closeEnquiry = asyncHandler(async (req, res) => {
+  const enquiry = await service.closeEnquiry(req.user, req.params.id);
+  res.json({ success: true, data: { enquiry } });
+});

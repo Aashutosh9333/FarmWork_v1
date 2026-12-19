@@ -12,6 +12,7 @@ import equipmentRoutes from '../modules/equipment/equipment.routes.js';
 import bookingRoutes from '../modules/bookings/bookings.routes.js';
 import ledgerRoutes from '../modules/ledger/ledger.routes.js';
 import farmtechRoutes from '../modules/farmtech/farmtech.routes.js';
+import farmmarketRoutes from '../modules/farmmarket/farmmarket.routes.js';
 
 
 const router = Router();
@@ -20,4 +21,5 @@ router.use('/equipment', equipmentRoutes);
 router.use('/bookings', bookingRoutes);
 router.use('/ledger', ledgerRoutes);
 router.use('/farmtech', farmtechRoutes);
+router.use('/farmmarket', farmmarketRoutes);
 export default router;
