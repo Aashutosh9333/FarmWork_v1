@@ -6,7 +6,18 @@
  * BUILD PHASE / TODO ORDER: Phase 2
  */
 
-import { Outlet } from 'react-router-dom';
+import RoleLayout from '../components/ui/RoleLayout.jsx';
+
+const NAV = [
+  { to: '/admin', icon: '🏠', label: 'Overview', end: true },
+  { to: '/admin/users', icon: '👥', label: 'Users', short: 'Users' },
+  { to: '/admin/ledger-monitoring', icon: '📒', label: 'Ledger Monitoring', short: 'Ledger' },
+  { to: '/admin/complaints', icon: '⚠️', label: 'Complaints', short: 'Issues' },
+  { to: '/admin/reports', icon: '📊', label: 'Reports', short: 'Reports' },
+  { to: '/admin/settings', icon: '⚙️', label: 'Settings', short: 'Settings' },
+];
+
 export default function AdminLayout() {
-  return <div>{/* TODO: Sidebar + Topbar + BottomNav */}<main><Outlet /></main></div>;
-}
+  return <RoleLayout navItems={NAV} showQuickAccess={false} />;
+}import { Outlet } from 'react-router-dom';
+

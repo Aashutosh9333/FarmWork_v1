@@ -6,7 +6,17 @@
  * BUILD PHASE / TODO ORDER: Phase 2
  */
 
-import { Outlet } from 'react-router-dom';
+import RoleLayout from '../components/ui/RoleLayout.jsx';
+
+const NAV = [
+  { to: '/farmer', icon: '🏠', label: 'Home', end: true },
+  { to: '/farmer/book-equipment', icon: '🚜', label: 'Book Equipment', short: 'Book' },
+  { to: '/farmer/my-work-land', icon: '📋', label: 'My Work & Land', short: 'My Work' },
+  { to: '/farmer/ledger', icon: '📒', label: 'Ledger', short: 'Ledger' },
+  { to: '/farmer/messages', icon: '✉️', label: 'Messages', short: 'Chat' },
+  { to: '/farmer/account', icon: '👤', label: 'Account', short: 'Account' },
+];
+
 export default function FarmerLayout() {
-  return <div>{/* TODO: Sidebar + Topbar + BottomNav */}<main><Outlet /></main></div>;
+  return <RoleLayout navItems={NAV} />;
 }

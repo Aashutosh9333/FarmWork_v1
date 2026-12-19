@@ -7,6 +7,21 @@
  */
 
 import { Router } from 'express';
+import auth from '../../middleware/auth.js';
+import requireRole from '../../middleware/requireRole.js';
+import {
+  addProduct, myProducts, browse, addStock,
+  placeOrder, myOrders, kendraOrders, changeStatus,
+} from './farmtech.controller.js';
+
 const router = Router();
-// TODO: add routes per LLD API catalogue with auth + requireRole + validate.
+router.use(auth);
+router.post('/products', requireRole('KENDRA_OWNER'), addProduct);
+router.get('/products/mine', requireRole('KENDRA_OWNER'), myProducts);
+router.get('/products', browse);
+router.patch('/products/:id/stock', requireRole('KENDRA_OWNER'), addStock);
+router.post('/orders', requireRole('FARMER'), placeOrder);
+router.get('/orders/mine', requireRole('FARMER'), myOrders);
+router.get('/orders/kendra', requireRole('KENDRA_OWNER'), kendraOrders);
+router.patch('/orders/:id/status', requireRole('FARMER', 'KENDRA_OWNER'), changeStatus);
 export default router;

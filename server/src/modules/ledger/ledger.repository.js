@@ -71,3 +71,11 @@ export async function listPayments(entryId) {
   );
   return r.rows;
 }
+export async function createEntry({ payerId, payeeId, amountPaise, description }) {
+  const r = await query(
+    `INSERT INTO ledger_entries (payer_id, payee_id, amount_paise, description)
+     VALUES ($1,$2,$3,$4) RETURNING *`,
+    [payerId, payeeId, amountPaise, description]
+  );
+  return r.rows[0];
+}

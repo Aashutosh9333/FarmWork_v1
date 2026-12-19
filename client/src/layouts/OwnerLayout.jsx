@@ -6,7 +6,17 @@
  * BUILD PHASE / TODO ORDER: Phase 2
  */
 
-import { Outlet } from 'react-router-dom';
+import RoleLayout from '../components/ui/RoleLayout.jsx';
+
+const NAV = [
+  { to: '/owner', icon: '🏠', label: 'Dashboard', end: true },
+  { to: '/owner/work', icon: '📋', label: 'Work Pipeline', short: 'Work' },
+  { to: '/owner/equipment', icon: '🚜', label: 'My Equipment', short: 'Tractor' },
+  { to: '/owner/ledger', icon: '📒', label: 'Ledger', short: 'Ledger' },
+  { to: '/owner/messages', icon: '✉️', label: 'Messages', short: 'Chat' },
+  { to: '/owner/account', icon: '👤', label: 'Account', short: 'Account' },
+];
+
 export default function OwnerLayout() {
-  return <div>{/* TODO: Sidebar + Topbar + BottomNav */}<main><Outlet /></main></div>;
+  return <RoleLayout navItems={NAV} />;
 }

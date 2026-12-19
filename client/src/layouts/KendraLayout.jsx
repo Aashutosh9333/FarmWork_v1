@@ -6,7 +6,17 @@
  * BUILD PHASE / TODO ORDER: Phase 2
  */
 
-import { Outlet } from 'react-router-dom';
+import RoleLayout from '../components/ui/RoleLayout.jsx';
+
+const NAV = [
+  { to: '/kendra', icon: '🏠', label: 'Dashboard', end: true },
+  { to: '/kendra/orders', icon: '🧾', label: 'Orders', short: 'Orders' },
+  { to: '/kendra/inventory', icon: '📦', label: 'Inventory', short: 'Stock' },
+  { to: '/kendra/ledger', icon: '📒', label: 'Ledger', short: 'Ledger' },
+  { to: '/kendra/messages', icon: '✉️', label: 'Messages', short: 'Chat' },
+  { to: '/kendra/account', icon: '👤', label: 'Account', short: 'Account' },
+];
+
 export default function KendraLayout() {
-  return <div>{/* TODO: Sidebar + Topbar + BottomNav */}<main><Outlet /></main></div>;
+  return <RoleLayout navItems={NAV} />;
 }
