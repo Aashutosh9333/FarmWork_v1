@@ -7,6 +7,14 @@
  */
 
 import { Router } from 'express';
+import auth from '../../middleware/auth.js';
+import { mine, recordPayment, confirmPayment, rejectPayment, payments } from './ledger.controller.js';
+
 const router = Router();
-// TODO: add routes per LLD API catalogue with auth + requireRole + validate.
+router.use(auth);
+router.get('/mine', mine);
+router.post('/entries/:id/payments', recordPayment);
+router.get('/entries/:id/payments', payments);
+router.patch('/payments/:id/confirm', confirmPayment);
+router.patch('/payments/:id/reject', rejectPayment);
 export default router;

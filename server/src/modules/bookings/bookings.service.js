@@ -10,6 +10,7 @@
 import { withTransaction } from '../../config/db.js';
 import ApiError from '../../utils/ApiError.js';
 import * as repo from './bookings.repository.js';
+import * as ledgerRepo from '../ledger/ledger.repository.js';
 
 export async function createBooking(farmerId, data) {
   const { equipmentId, workType, rateUnit = 'PER_ACRE', quantity, scheduledDate, startTime, endTime, farmerNote } = data;
@@ -66,5 +67,9 @@ export async function changeStatus(user, bookingId, nextStatus) {
   } else {
     throw new ApiError(403, 'FORBIDDEN', 'Not allowed');
   }
-  return repo.updateStatus(bookingId, nextStatus);
+  const updated = await repo.updateStatus(bookingId, nextStatus);
+if (nextStatus === 'COMPLETED') {
+  await ledgerRepo.createEntryForBooking(updated);
+}
+return updated;
 }
