@@ -89,7 +89,9 @@ export default function Login() {
             )}
             <div>
               <label className="mb-1 block text-sm font-medium">Mobile Number *</label>
-              <input value={mobile} inputMode="numeric" placeholder="Enter your mobile number"
+              <input value={mobile} 
+              inputMode="numeric" 
+              placeholder="Enter your mobile number"
                 onChange={(e) => setMobile(e.target.value.replace(/\D/g, '').slice(0, 10))}
                 className="w-full rounded-xl border border-[#B9D8C0] px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#0E5B24]" />
             </div>

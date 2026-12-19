@@ -7,5 +7,10 @@
  */
 
 import api from './api.js';
-// TODO: implement endpoint functions listed in header.
-export default {};
+
+export default {
+  create: (payload) => api.post('/bookings', payload),
+  mine: () => api.get('/bookings/mine'),
+  ownerList: () => api.get('/bookings/owner'),
+  changeStatus: (id, status) => api.patch(`/bookings/${id}/status`, { status }),
+};
