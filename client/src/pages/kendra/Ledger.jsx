@@ -6,7 +6,15 @@
  * BUILD PHASE / TODO ORDER: Phase 5 Ledger, Phase 7 link orders
  */
 
+import LedgerView from '../../components/ui/LedgerView.jsx';
+
 export default function Ledger() {
-  // TODO: build UI + call services listed in header. Handle loading/error/empty states.
-  return null;
+  return (
+    <main className="min-h-screen bg-[#F2F6F3] p-4 sm:p-6">
+      <div className="max-w-5xl mx-auto space-y-5">
+        <h1 className="text-2xl font-bold text-[#073B18]">Ledger / Khatabook</h1>
+        <LedgerView />
+      </div>
+    </main>
+  );
 }

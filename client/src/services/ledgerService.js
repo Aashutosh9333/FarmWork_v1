@@ -7,5 +7,11 @@
  */
 
 import api from './api.js';
-// TODO: implement endpoint functions listed in header.
-export default {};
+
+export default {
+  mine: () => api.get('/ledger/mine'),
+  recordPayment: (entryId, payload) => api.post(`/ledger/entries/${entryId}/payments`, payload),
+  payments: (entryId) => api.get(`/ledger/entries/${entryId}/payments`),
+  confirmPayment: (paymentId) => api.patch(`/ledger/payments/${paymentId}/confirm`),
+  rejectPayment: (paymentId) => api.patch(`/ledger/payments/${paymentId}/reject`),
+};
